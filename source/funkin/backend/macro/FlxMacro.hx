@@ -367,14 +367,18 @@ class FlxMacro
 							}
 							f.expr = macro
 								{
+									final mult:Int = cast Math.pow(10, Precision);
+									Bytes *= mult;
+									
 									var units:Array<String> = ["Bytes", "kB", "MB", "GB", "TB", "PB"];
 									var curUnit = 0;
-									while (Bytes >= 1024 && curUnit < units.length - 1)
+									while (Bytes >= (1024 * mult) && curUnit < units.length - 1)
 									{
 										Bytes = cast(Bytes / 1024);
 										curUnit++;
 									}
-									return flixel.math.FlxMath.roundDecimal(cast Bytes, Precision) + units[curUnit];
+									
+									return flixel.math.FlxMath.roundDecimal(cast(Bytes:Float) / mult, Precision) + units[curUnit];
 								}
 						default:
 							throw "Invalid field";
