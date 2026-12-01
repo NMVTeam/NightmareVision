@@ -19,12 +19,12 @@ on: # Workflow triggers on both when a commit is pushed, or when a pull request 
 env:
     HAXE_VERSION: 4.3.7
     HXCPP_COMPILE_CACHE: ${{ github.workspace }}/.hxcpp_cache
-    LIME_HASH: 6421de16b9dfa4fb55c19f12db65d392a57585c8
+    COMMIT_HASH: 6421de16b9dfa4fb55c19f12db65d392a57585c8
 
 
 jobs: # FUCK MY LIFE BROOOOO
     Windows:
-        runs-on: windows-latest
+        runs-on: windows-2022
 
         steps:
             - uses: actions/checkout@v7
@@ -59,7 +59,7 @@ jobs: # FUCK MY LIFE BROOOOO
                 }
                 Run git clone https://github.com/FunkinCrew/lime .haxelib/lime/git
                 Run git -C .haxelib/lime/git fetch --all --tags --prune
-                Run git -C .haxelib/lime/git checkout ${{ env.LIME_HASH }}
+                Run git -C .haxelib/lime/git checkout ${{ env.COMMIT_HASH }}
                 Run git -C .haxelib/lime/git submodule sync --recursive
                 Run git -C .haxelib/lime/git submodule update --init --recursive --force
                 Run haxelib dev lime .haxelib/lime/git
@@ -115,7 +115,7 @@ jobs: # FUCK MY LIFE BROOOOO
                 haxelib run hxpkg install
                 rm -rf .haxelib/lime
                 git clone https://github.com/FunkinCrew/lime .haxelib/lime/git
-                git -C .haxelib/lime/git checkout ${{ env.LIME_HASH }}
+                git -C .haxelib/lime/git checkout ${{ env.COMMIT_HASH }}
                 git -C .haxelib/lime/git submodule update --init --recursive --force
                 haxelib dev lime .haxelib/lime/git
             - name: Rebuild Lime
@@ -152,7 +152,7 @@ jobs: # FUCK MY LIFE BROOOOO
                 haxelib run hxpkg install
                 rm -rf .haxelib/lime
                 git clone https://github.com/FunkinCrew/lime .haxelib/lime/git
-                git -C .haxelib/lime/git checkout ${{ env.LIME_HASH }}
+                git -C .haxelib/lime/git checkout ${{ env.COMMIT_HASH }}
                 git -C .haxelib/lime/git submodule update --init --recursive --force
                 haxelib dev lime .haxelib/lime/git
             - name: Rebuild Lime
@@ -189,7 +189,7 @@ jobs: # FUCK MY LIFE BROOOOO
                 haxelib run hxpkg install
                 rm -rf .haxelib/lime
                 git clone https://github.com/FunkinCrew/lime .haxelib/lime/git
-                git -C .haxelib/lime/git checkout ${{ env.LIME_HASH }}
+                git -C .haxelib/lime/git checkout ${{ env.COMMIT_HASH }}
                 git -C .haxelib/lime/git submodule update --init --recursive --force
                 haxelib dev lime .haxelib/lime/git
             - name: Rebuild Lime
