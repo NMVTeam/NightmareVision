@@ -105,7 +105,7 @@ class DebugDisplay extends Sprite
 		The current memory usage of the garbage collector.
 	**/
 	public var gcMemory(get, never):Float;
-
+	
 	/**
 		The current memory usage of the entire program.
 	**/
@@ -199,9 +199,9 @@ class DebugDisplay extends Sprite
 		visible = displayType != FpsDisplayMode.DISABLED;
 		
 		#if cpp
-		var str = 'FPS: $currentFPS • [GC: ${FlxStringUtil.formatBytes(cast gcMemory)} | Task: ${FlxStringUtil.formatBytes(taskMemory)}]';
+		var str = 'FPS: $currentFPS • [GC: ${CoolUtil.formatBytes(cast gcMemory)} | Task: ${CoolUtil.formatBytes(taskMemory)}]';
 		#else
-		var str = 'FPS: $currentFPS • GC: ${FlxStringUtil.formatBytes(cast gcMemory)}';
+		var str = 'FPS: $currentFPS • GC: ${CoolUtil.formatBytes(cast gcMemory)}';
 		#end
 		
 		if (displayType == FpsDisplayMode.ADVANCED)

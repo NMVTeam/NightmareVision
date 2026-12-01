@@ -8,6 +8,11 @@ import openfl.display.BlendMode;
 
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.FlxG;
+import flixel.math.FlxMath;
+
+import haxe.Int64;
+
+private typedef BytesType = #if (cpp && !mac) cpp.SizeT #elseif hl UInt #else Int64; #end
 
 /**
 	General Utility class
@@ -21,6 +26,22 @@ class CoolUtil
 		capitalizes the first letter of a given `String`
 	**/
 	public static inline function capitalize(text:String):String return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
+	
+	public static function formatBytes(Bytes:BytesType, Precision:Int = 2)
+	{
+		final mult:Int = cast Math.pow(10, Precision);
+		Bytes *= mult;
+		
+		var units:Array<String> = ["Bytes", "kB", "MB", "GB", "TB", "PB"];
+		var curUnit = 0;
+		while (Bytes >= (1024 * mult) && curUnit < units.length - 1)
+		{
+			Bytes = cast(Bytes / 1024);
+			curUnit++;
+		}
+		
+		return FlxMath.roundDecimal(cast(Bytes : Float) / mult, Precision) + units[curUnit];
+	}
 	
 	/**
 		Helper Function to Fix Save Files for Flixel 5

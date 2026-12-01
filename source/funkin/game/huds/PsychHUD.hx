@@ -108,13 +108,18 @@ class PsychHUD extends BaseHUD
 		add(timeBar);
 		add(timeTxt);
 		
-		ratingGraphic = new FlxSprite();
-		ratingGraphic.alpha = 0;
-		add(ratingGraphic);
+		if (showRating)
+		{
+			ratingGraphic = new FlxSprite();
+			ratingGraphic.alpha = 0;
+			add(ratingGraphic);
+		}
 		
-		ratingNumGroup = new FlxTypedGroup();
-		add(ratingNumGroup);
-		
+		if (showRatingNum)
+		{
+			ratingNumGroup = new FlxTypedGroup();
+			add(ratingNumGroup);
+		}
 		onUpdateScore(0, 0, 0);
 		
 		parent.scripts.set('healthBar', healthBar);
@@ -179,12 +184,6 @@ class PsychHUD extends BaseHUD
 			scoreTxt._formatRanges[0].range.start = text.indexOf(parent.ratingFC);
 			scoreTxt._formatRanges[0].range.end = text.length - 2;
 		}
-		
-		// var formats = [
-		// 	new FlxTextFormatMarkerPair(new FlxTextFormat(rankColors.get(parent.ratingFC)), "<r>")
-		// ];
-		
-		// scoreTxt.applyMarkup(scoreTxt.text, formats);
 	}
 	
 	var scoreTextTwn:Null<FlxTween> = null;
@@ -238,11 +237,8 @@ class PsychHUD extends BaseHUD
 	{
 		var dad = parent.dad;
 		var boyfriend = parent.boyfriend;
-		if (!healthBar.leftToRight)
-			healthBar.setColors(dad.healthColour, boyfriend.healthColour);
-		else
-			healthBar.setColors(boyfriend.healthColour, dad.healthColour);
-		
+		if (!healthBar.leftToRight) healthBar.setColors(dad.healthColour, boyfriend.healthColour);
+		else healthBar.setColors(boyfriend.healthColour, dad.healthColour);
 	}
 	
 	public function flipBar()
@@ -385,9 +381,10 @@ class PsychHUD extends BaseHUD
 		var ratings = ["sick", "good", "bad", "shit"];
 		if (ClientPrefs.useEpicRankings) ratings.push('epic');
 		
-		for (rating in ratings)
+		if (showRating)
 		{
-			ratingGraphic.loadGraphic(Paths.image('$ratingPrefix$rating$ratingSuffix'));
+			for (rating in ratings)
+				ratingGraphic.loadGraphic(Paths.image('$ratingPrefix$rating$ratingSuffix'));
 		}
 		
 		for (i in 0...10)
