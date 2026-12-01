@@ -1145,7 +1145,9 @@ class PlayState extends MusicBeatState
 	{
 		startingSong = false;
 		
-		audio.inst.onComplete = finishSong.bind(false);
+		audio.onComplete.add(() -> {
+			finishSong(false);
+		});
 		
 		#if FLX_PITCH
 		audio.pitch = playbackRate;
@@ -1672,7 +1674,7 @@ class PlayState extends MusicBeatState
 		final correctTime = Math.abs(Conductor.songPosition - Conductor.offset);
 		final delta = audio.getDesyncDifference(correctTime);
 		
-		if (delta > MAX_OFFSET) resyncVocals();
+		if (delta > MAX_OFFSET && audio.isPlaying) resyncVocals();
 	}
 	
 	public function resyncVocals():Void
@@ -1756,6 +1758,12 @@ class PlayState extends MusicBeatState
 				
 				Conductor.lastSongPos = audio.time;
 			}
+		}
+		
+		if (Conductor.songPosition > audio.inst.length)
+		{
+			KillNotes();
+			audio.onComplete.dispatch();
 		}
 		
 		currentSV = getSV(Conductor.songPosition);
@@ -1917,7 +1925,7 @@ class PlayState extends MusicBeatState
 				if (FlxG.keys.justPressed.ONE)
 				{
 					KillNotes();
-					audio.inst.onComplete();
+					audio.onComplete.dispatch();
 				}
 				if (FlxG.keys.justPressed.TWO)
 				{
@@ -2724,12 +2732,12 @@ class PlayState extends MusicBeatState
 	
 	function onInputPress(event:InputEvent):Void
 	{
-		var key:Int = event.noteData;
+		final key:Int = event.noteData;
 		
 		if (cpuControlled || paused || !startedCountdown)
 		{
-			scripts.call('onKeyPress', [key]);
-			scripts.call('onInputPress', [key]);
+			scripts.call('onKeyPress', [event]);
+			scripts.call('onInputPress', [event]);
 			return;
 		}
 		
@@ -2799,8 +2807,8 @@ class PlayState extends MusicBeatState
 		
 		Conductor.songPosition = prevTime;
 		
-		scripts.call('onKeyPress', [key]);
-		scripts.call('onInputPress', [key]);
+		scripts.call('onKeyPress', [event]);
+		scripts.call('onInputPress', [event]);
 	}
 	
 	function onInputRelease(event:InputEvent):Void
@@ -2809,8 +2817,8 @@ class PlayState extends MusicBeatState
 		
 		if (!startedCountdown || paused)
 		{
-			scripts.call('onKeyRelease', [key]);
-			scripts.call('onInputRelease', [key]);
+			scripts.call('onKeyRelease', [event]);
+			scripts.call('onInputRelease', [event]);
 			return;
 		}
 		
@@ -2833,8 +2841,8 @@ class PlayState extends MusicBeatState
 				if (splash.alive && splash.noteData == key && !splash.completed) splash.kill();
 			}
 		}
-		scripts.call('onKeyRelease', [key]);
-		scripts.call('onInputRelease', [key]);
+		scripts.call('onKeyRelease', [event]);
+		scripts.call('onInputRelease', [event]);
 	}
 	
 	// Hold notes
